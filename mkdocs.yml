@@ -36,6 +36,10 @@ markdown_extensions:
 nav:
 - Головна: index.md
 - Модулі Magento:
+  - Навігація:
+    - Огляд: published/backend/navigation/index.md
+    - Технічна документація:
+      - Expert_Navigation у Category Landing: published/backend/navigation/category-landing-integration.md
   - Аксесуари:
     - Огляд: published/backend/accessories/index.md
     - Посібники користувача:
@@ -69,6 +73,18 @@ extra:
     page_count: 6
     url: published/backend/similar-products/PHASE-1/
   portal_breadcrumbs:
+    published/backend/navigation/category-landing-integration/:
+    - title: Головна
+      url: ''
+    - title: Навігація
+      url: published/backend/navigation/
+    - title: Expert_Navigation у Category Landing
+      url: ''
+    published/backend/navigation/:
+    - title: Головна
+      url: ''
+    - title: Навігація
+      url: ''
     published/backend/accessories/accessories-guide-with-flow/:
     - title: Головна
       url: ''
@@ -120,9 +136,19 @@ extra:
   portal_tree:
   - title: Модулі Magento
     modules:
+    - title: Навігація
+      url: published/backend/navigation/
+      groups: &id001
+      - title: Технічна документація
+        key: Технічна документація|published/backend/navigation/category-landing-integration.md
+        pages:
+        - title: Expert_Navigation у Category Landing
+          description: Provider, URL, CityContext, FPC та повторне використання
+          path: published/backend/navigation/category-landing-integration.md
+          url: published/backend/navigation/category-landing-integration/
     - title: Аксесуари
       url: published/backend/accessories/
-      groups: &id001
+      groups: &id002
       - title: Посібники користувача
         key: Посібники користувача|published/backend/accessories/accessories-guide-with-flow.md
         pages:
@@ -132,7 +158,7 @@ extra:
           url: published/backend/accessories/accessories-guide-with-flow/
     - title: Схожі товари
       url: published/backend/similar-products/
-      groups: &id002
+      groups: &id003
       - title: Посібники користувача
         key: Посібники користувача|published/backend/similar-products/similar_products.md
         pages:
@@ -142,7 +168,7 @@ extra:
           url: published/backend/similar-products/similar_products/
     - title: Cортування товарів
       url: published/backend/catalog/sorting/
-      groups: &id003
+      groups: &id004
       - title: Посібники користувача
         key: Посібники користувача|published/backend/catalog/sorting/Sorting.md
         pages:
@@ -152,7 +178,7 @@ extra:
           url: published/backend/catalog/sorting/Sorting/
     - title: Верхні фільтри каталогу
       url: published/backend/catalog-filters/
-      groups: &id004
+      groups: &id005
       - title: Посібники та архітектура
         key: Посібники та архітектура|published/backend/catalog-filters/catalog-filters-manager-guide.md
         pages:
@@ -161,27 +187,33 @@ extra:
           path: published/backend/catalog-filters/catalog-filters-manager-guide.md
           url: published/backend/catalog-filters/catalog-filters-manager-guide/
   portal_catalogs:
+    published/backend/navigation/:
+      section: Модулі Magento
+      title: Навігація
+      description: Керовані навігаційні структури та інтеграція Category Landing
+      groups: *id001
+      has_source_index: false
     published/backend/accessories/:
       section: Модулі Magento
       title: Аксесуари
       description: Правила сумісності та керування аксесуарами
-      groups: *id001
+      groups: *id002
       has_source_index: false
     published/backend/similar-products/:
       section: Модулі Magento
       title: Схожі товари
       description: Налаштування автоматичного підбору товарів
-      groups: *id002
+      groups: *id003
       has_source_index: false
     published/backend/catalog/sorting/:
       section: Модулі Magento
       title: Cортування товарів
       description: Покрокова інструкція для менеджера
-      groups: *id003
+      groups: *id004
       has_source_index: false
     published/backend/catalog-filters/:
       section: Модулі Magento
       title: Верхні фільтри каталогу
       description: Правила відображення та прямі категорії пошуку
-      groups: *id004
+      groups: *id005
       has_source_index: false
