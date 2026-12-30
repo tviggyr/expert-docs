@@ -1,6 +1,24 @@
 
+{% if page and page.file.src_uri in config.extra.guide_descriptions %}
+<nav class="md-nav md-nav--primary" aria-label="{{ lang.t('toc') }}" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">{{ lang.t('toc') }}</label>
+  {% set first = page.toc | first %}
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% set headings = first.children if first and first.level == 1 else page.toc %}
+    {% for heading in headings recursive %}
+      <li class="md-nav__item">
+        <a class="md-nav__link" href="{{ heading.url | e }}">
+          <span style="padding-inline-start: {{ loop.depth0 * 0.6 }}rem">{{ heading.title | striptags | e }}</span>
+        </a>
+      </li>
+      {% if heading.children %}{{ loop(heading.children) }}{% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% else %}
 <nav class="md-nav md-nav--primary" aria-label="{{ config.extra.guide_section | e }}" data-md-level="0">
   <label class="md-nav__title" for="__drawer">{{ config.site_name | e }}</label>
   <a class="guide-section" href="{{ nav.homepage.url | url }}">{{ config.extra.guide_section | e }}</a>
   {% include "partials/guides.html" %}
 </nav>
+{% endif %}
