@@ -7,7 +7,7 @@
 але provider не залежить від конкретного `.phtml` і може бути повторно
 використаний іншим шаблоном.
 
-Поточний тестовий приклад: Magento Category ID `549`, Navigation Set ID `36`.
+Історичний локальний приклад профілювання: Magento Category ID `549`, Navigation Set ID `36`.
 
 ## Архітектура підключення
 
@@ -28,17 +28,17 @@ Provider використовує `CategoryNavigationReadInterface::getByCategor
 
 ```mermaid
 flowchart TD
-    A[Magento Category / current_category] --> B[page_layout = category_landing]
-    B --> C[AddCategoryLandingLayoutHandle]
-    C --> D[handle expert_category_landing]
-    D --> E[CategoryLanding ViewModel]
-    E --> F[CategoryLandingNavigationProvider::getItems(categoryId)]
-    F --> G{Set існує, увімкнений\nта має видимі Items?}
-    G -- Так --> H[CategoryNavigationReadInterface\nNavigation Set → Navigation Items]
-    H --> I[Пакетне збагачення Category / SEO Link]
-    I --> J[готові картки Navigation]
-    G -- Ні --> K[CategoryLanding::getActiveChildren()\nстандартні дочірні Magento Category]
-    J --> L[child-categories.phtml]
+    A["Magento Category / current_category"] --> B["page_layout = category_landing"]
+    B --> C["AddCategoryLandingLayoutHandle"]
+    C --> D["handle expert_category_landing"]
+    D --> E["CategoryLanding ViewModel"]
+    E --> F["CategoryLandingNavigationProvider::getItems(categoryId)"]
+    F --> G{"Set існує, увімкнений\nта має видимі Items?"}
+    G -- Так --> H["CategoryNavigationReadInterface\nNavigation Set → Navigation Items"]
+    H --> I["Пакетне збагачення Category / SEO Link"]
+    I --> J["готові картки Navigation"]
+    G -- Ні --> K["CategoryLanding::getActiveChildren()\nстандартні дочірні Magento Category"]
+    J --> L["child-categories.phtml"]
     K --> L
 ```
 
@@ -57,9 +57,8 @@ Fallback спрацьовує, якщо Set не прив'язаний, вимк
 
 ## Контракт `CategoryLandingNavigationProvider`
 
-Реальний публічний API класу
-`Expert\Navigation\Model\Frontend\CategoryLandingNavigationProvider` має один
-метод:
+Основний метод класу
+`Expert\Navigation\Model\Frontend\CategoryLandingNavigationProvider`:
 
 ```php
 /**
@@ -77,6 +76,8 @@ public function getItems(int $categoryId): array;
 `$categoryId` — ID поточної Magento Category. Повертається масив root-карток;
 порожній масив означає, що Category Landing має використати Magento fallback.
 Це масиви, а не публічні DTO чи окремий PHP interface.
+Provider також має `getRootCategoryIds()` для відповідності root-карток категоріям
+і `getSourceCategoryIds()` для cache identities.
 
 | Поле картки | Значення |
 |---|---|
@@ -113,15 +114,15 @@ View, визначений `NavigationItemLinkStoreResolver::localizedStoreIds()
 
 `NavigationItemResponseInterface::getImageUrl()` має пріоритет. Лише коли він
 повертає `null`, provider використовує `Category::getImageUrl()` для джерела
-`category`. Для `seo_link` fallback image немає, отже чинний Hyvä-template
-показує свій placeholder.
+`category`. Для `seo_link` fallback береться з thumbnail категорії selection,
+якщо він доступний; інакше шаблон отримує порожній рядок для placeholder.
 
 ## URL, Store View та CityContext
 
 ### Category source
 
 Provider пакетно завантажує всі використані Category через
-`CategoryCollectionFactory`: поточний Store View, `image`, `is_active` та
+`CategoryCollectionFactory`: поточний Store View, `thumbnail`, `is_active` та
 `addUrlRewriteToResult()`. Неактивна Category або Category без `request_path`
 не формує source і її Navigation Item не відображається.
 

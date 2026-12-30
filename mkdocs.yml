@@ -56,6 +56,10 @@ nav:
     - Огляд: published/backend/catalog-filters/index.md
     - Посібники та архітектура:
       - Верхні фільтри каталогу — Інструкція для менеджера: published/backend/catalog-filters/catalog-filters-manager-guide.md
+  - Торгові точки:
+    - Огляд: published/backend/locations/index.md
+    - Посібники користувача:
+      - Управління торговими точками, складами та постачальниками: published/backend/locations/locations-manager-guide.md
 extra_css:
 - assets/portal.css
 extra_javascript:
@@ -133,6 +137,18 @@ extra:
       url: ''
     - title: Верхні фільтри каталогу
       url: ''
+    published/backend/locations/locations-manager-guide/:
+    - title: Головна
+      url: ''
+    - title: Торгові точки
+      url: published/backend/locations/
+    - title: Управління торговими точками, складами та постачальниками
+      url: ''
+    published/backend/locations/:
+    - title: Головна
+      url: ''
+    - title: Торгові точки
+      url: ''
   portal_tree:
   - title: Модулі Magento
     modules:
@@ -186,6 +202,16 @@ extra:
           description: ''
           path: published/backend/catalog-filters/catalog-filters-manager-guide.md
           url: published/backend/catalog-filters/catalog-filters-manager-guide/
+    - title: Торгові точки
+      url: published/backend/locations/
+      groups: &id006
+      - title: Посібники користувача
+        key: Посібники користувача|published/backend/locations/locations-manager-guide.md
+        pages:
+        - title: Управління торговими точками, складами та постачальниками
+          description: Покрокова інструкція для менеджера
+          path: published/backend/locations/locations-manager-guide.md
+          url: published/backend/locations/locations-manager-guide/
   portal_catalogs:
     published/backend/navigation/:
       section: Модулі Magento
@@ -216,4 +242,10 @@ extra:
       title: Верхні фільтри каталогу
       description: Правила відображення та прямі категорії пошуку
       groups: *id005
+      has_source_index: false
+    published/backend/locations/:
+      section: Модулі Magento
+      title: Торгові точки
+      description: Магазини, склади, точки видачі та постачальники
+      groups: *id006
       has_source_index: false
