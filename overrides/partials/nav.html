@@ -1,0 +1,6 @@
+
+<nav class="md-nav md-nav--primary" aria-label="{{ config.extra.guide_section | e }}" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">{{ config.site_name | e }}</label>
+  <a class="guide-section" href="{{ nav.homepage.url | url }}">{{ config.extra.guide_section | e }}</a>
+  {% include "partials/guides.html" %}
+</nav>

@@ -1,65 +1,33 @@
-/* Layout: wide reading area, compact portal tree. */
+
 .md-grid { max-width: 78rem; }
-.portal-home, .portal-catalog { max-width: 72rem; padding: 2rem 0 3rem; }
-.portal-home__eyebrow { color: #2563eb; font-size: .75rem; font-weight: 700; letter-spacing: .12em; margin: 0; }
-.portal-home h1, .portal-catalog h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: .35rem 0 1rem; }
-.portal-home__lead { font-size: 1.15rem; max-width: 48rem; }
-
-/* Reset Material details/admonition styles ONLY inside the documentation tree. */
-.md-typeset .expert-docs-tree { max-width: 48rem; margin-top: 1rem; overflow-wrap: anywhere; }
-.md-typeset .expert-docs-tree, .md-typeset .expert-docs-tree ul,
-.md-typeset .expert-docs-tree li { list-style: none; margin: 0; padding: 0; }
-.md-typeset .expert-docs-tree details { display: block; position: relative; margin: 0; padding: 0; background: transparent; border: 0; border-inline-start: 0; box-shadow: none; color: inherit; font-size: inherit; }
-.md-typeset .expert-docs-tree details > summary,
-.md-typeset .expert-docs-tree details[open] > summary { display: flex; align-items: center; list-style: none; margin: 0; padding: 0 .2rem; background: transparent; border: 0; box-shadow: none; }
-.md-typeset .expert-docs-tree details > summary::before,
-.md-typeset .expert-docs-tree details > summary::after { content: none; display: none; }
-.md-typeset .expert-docs-tree summary::marker,
-.md-typeset .expert-docs-tree summary::-webkit-details-marker { display: none; }
-.md-typeset .expert-docs-tree .expert-docs-tree__children { margin: .1rem 0 .1rem .52rem; padding: 0 0 0 .65rem; border-inline-start: 1px solid var(--md-default-fg-color--lighter); }
-.md-typeset .expert-docs-tree .expert-docs-tree__item + .expert-docs-tree__item { margin-top: 0; }
-
-/* Every branch has one compact row. Summary is a real native disclosure control. */
-.md-typeset .expert-docs-tree .expert-docs-tree__summary,
-.md-typeset .expert-docs-tree .expert-docs-tree__module,
-.md-typeset .expert-docs-tree .expert-docs-tree__document { box-sizing: border-box; color: var(--md-default-fg-color); font-size: .78rem; line-height: 1.35; text-decoration: none; }
-.md-typeset .expert-docs-tree .expert-docs-tree__summary { min-height: 1.8rem; gap: .3rem; cursor: pointer; border-radius: .25rem; }
-.md-typeset .expert-docs-tree .expert-docs-tree__summary:hover,
-.md-typeset .expert-docs-tree .expert-docs-tree__module:hover,
-.md-typeset .expert-docs-tree .expert-docs-tree__document:hover { color: var(--md-typeset-a-color); background: var(--md-code-bg-color); }
-.md-typeset .expert-docs-tree .expert-docs-tree__summary:focus-visible,
-.md-typeset .expert-docs-tree .expert-docs-tree__module:focus-visible,
-.md-typeset .expert-docs-tree .expert-docs-tree__document:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
-.expert-docs-tree__toggle, .expert-docs-tree__folder { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 .9rem; width: .9rem; height: .9rem; color: var(--md-default-fg-color--light); }
-.expert-docs-tree__chevron, .expert-docs-tree__folder svg, .expert-docs-tree__file { display: block; width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.expert-docs-tree__chevron { transition: transform .14s ease; }
-.expert-docs-tree details:not([open]) > .expert-docs-tree__summary .expert-docs-tree__chevron { transform: rotate(-90deg); }
-.expert-docs-tree__folder-open { display: none !important; }
-.expert-docs-tree details[open] > .expert-docs-tree__summary .expert-docs-tree__folder-closed,
-.expert-docs-tree details[open] > .expert-docs-tree__module .expert-docs-tree__folder-closed { display: none; }
-.expert-docs-tree details[open] > .expert-docs-tree__summary .expert-docs-tree__folder-open,
-.expert-docs-tree details[open] > .expert-docs-tree__module .expert-docs-tree__folder-open { display: block !important; }
-.expert-docs-tree__label--section, .expert-docs-tree__label--module { font-weight: 600; }
-.expert-docs-tree__label--group { font-weight: 500; }
-
-/* Module: summary and catalogue link are siblings, never a grid on <details>.
-   The link sits over the same row, leaving the left chevron independently clickable. */
-.md-typeset .expert-docs-tree .expert-docs-tree__branch--module { position: relative; display: block; }
-.md-typeset .expert-docs-tree .expert-docs-tree__summary--toggle { width: 100%; min-height: 1.8rem; padding-inline-start: .15rem; }
-.md-typeset .expert-docs-tree .expert-docs-tree__module { position: absolute; z-index: 1; top: 0; left: 1.5rem; display: inline-flex; align-items: center; gap: .35rem; min-height: 1.8rem; max-width: calc(100% - 1.6rem); padding: .15rem .25rem; border-radius: .25rem; }
-.md-typeset .expert-docs-tree .expert-docs-tree__module .expert-docs-tree__label { min-width: 0; overflow-wrap: anywhere; }
-
-/* Documents: one icon and link per line, description on the next line if supplied. */
-.md-typeset .expert-docs-tree .expert-docs-tree__item--document { display: grid; grid-template-columns: .9rem minmax(0, 1fr); column-gap: .35rem; align-items: start; padding: .22rem .2rem; }
-.md-typeset .expert-docs-tree .expert-docs-tree__item--document > .expert-docs-tree__file { grid-column: 1; margin-top: .15rem; color: var(--md-default-fg-color--light); }
-.md-typeset .expert-docs-tree .expert-docs-tree__document { grid-column: 2; min-height: 0; padding: 0; overflow-wrap: anywhere; }
-.md-typeset .expert-docs-tree .expert-docs-tree__item--document small { grid-column: 2; color: var(--md-default-fg-color--light); font-size: .68rem; line-height: 1.25; margin: .05rem 0 0; }
-.md-typeset .expert-docs-tree .expert-docs-tree__document.is-active { color: var(--md-accent-fg-color); font-weight: 600; }
-
-.portal-breadcrumbs { font-size: .78rem; margin: 0 0 1rem; }
-.portal-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
-.portal-breadcrumbs li + li::before { content: '→'; margin-right: .35rem; color: var(--md-default-fg-color--light); }
-/* Article typography: direct Markdown blocks only; portal tree controls are untouched. */
+.portal-home h1 { font-size: 1.45rem; font-weight: 650; margin: 0 0 .65rem; color: var(--md-default-fg-color); }
+.guide-section, .portal-back { display: block; font-weight: 600; margin: .5rem; }
+.portal-back { font-size: .72rem; margin-inline: 0; }
+:is(.md-typeset, .md-nav) ul.guide-list, :is(.md-typeset, .md-nav) ul.guide-list > li { list-style: none; padding: 0; margin: 0; }
+.guide-list a {
+  display: flex; gap: .65rem; align-items: flex-start; padding: .65rem 0;
+  font-weight: 600; line-height: 1.35; font-size: .88rem; color: var(--md-default-fg-color);
+}
+.guide-list svg {
+  width: 1.05rem; height: 1.05rem; margin-top: .06rem; flex: none;
+  fill: none; stroke: var(--md-typeset-a-color); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.guide-list small {
+  display: block; font-size: .73rem; font-weight: 400; color: var(--md-default-fg-color); opacity: .78;
+  margin-top: .14rem;
+}
+.guide-list a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--md-code-bg-color); color: var(--md-typeset-a-color);
+}
+.guide-list a:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.md-nav .guide-list a { font-size: .71rem; gap: .35rem; padding: .47rem; }
+.md-nav .guide-list svg { width: .8rem; height: .8rem; }
+.md-nav .guide-list small { font-size: .63rem; }
+body:has(.portal-home) .md-footer__inner, .md-main:has(.portal-home) .md-sidebar--secondary { display: none; }
+@media (min-width: 76.25em) {
+  .md-main:has(.portal-home) .md-sidebar--primary, .md-nav--primary > .md-nav__title { display: none; }
+}
 .md-typeset > h1 { font-weight: 650; line-height: 1.2; }
 .md-typeset > h2 { font-weight: 650; line-height: 1.3; padding-bottom: .35em; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
 .md-typeset > h3 { font-weight: 600; line-height: 1.35; }
@@ -74,24 +42,4 @@
 .portal-lightbox { background: transparent; border: 0; max-height: 96vh; max-width: 96vw; padding: 0; }
 .portal-lightbox::backdrop { background: rgb(0 0 0 / .8); }
 .portal-lightbox img { display: block; max-height: 90vh; max-width: 94vw; }
-@media screen and (min-width: 76.25em) { .md-sidebar--primary { display: none; } .md-main__inner { grid-template-columns: minmax(0, 1fr) 12.1rem; } .md-content { max-width: none; } }
-@media screen and (max-width: 76.1875em) { .portal-home, .portal-catalog { padding-top: 1.5rem; } .md-typeset .expert-docs-tree { max-width: none; } .md-typeset .expert-docs-tree .expert-docs-tree__children { margin-inline-start: .4rem; padding-inline-start: .5rem; } }
-.md-typeset .portal-breadcrumbs { font-size: .8125rem; margin: 0 0 .8rem; }
-.md-typeset .portal-breadcrumbs ol { align-items: center; display: flex; flex-direction: row; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
-.md-typeset .portal-breadcrumbs li { align-items: center; display: inline-flex; margin: 0; padding: 0; }
-.md-typeset .portal-breadcrumbs li + li::before { content: '→'; margin-right: .35rem; color: var(--md-default-fg-color--light); }
-.md-typeset .expert-docs-tree .expert-docs-tree__summary--toggle { width: auto; padding-inline-start: .15rem; }
-.md-typeset .expert-docs-tree .expert-docs-tree__summary--toggle .expert-docs-tree__module { position: static; z-index: auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 1.8rem; max-width: calc(100% - 1.1rem); padding: .15rem .25rem; border-radius: .25rem; }
-.portal-home { padding: 1.4rem 0 2rem; }
-.portal-home h1 { font-size: clamp(1.75rem, 4.2vw, 2.5rem); margin: 0 0 .75rem; }
-.portal-home .portal-home__lead { margin: 0 0 1.25rem; }
-.portal-home h2 { margin: 0 0 .5rem; }
-.portal-home .expert-docs-tree { margin-top: 0; }
-.portal-home__eyebrow { color: var(--md-primary-fg-color); }
-.portal-home__contents-header { align-items: center; display: flex; flex-wrap: wrap; gap: .35rem 1rem; justify-content: space-between; margin: 0 0 .5rem; }
-.portal-home__contents-header h2 { margin: 0; }
-.portal-home__tree-toggle { align-items: center; background: var(--md-code-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: .25rem; color: var(--md-default-fg-color); cursor: pointer; display: inline-flex; font: inherit; font-size: .75rem; gap: .35rem; padding: .35rem .55rem; }
-.portal-home__tree-toggle:hover { color: var(--md-typeset-a-color); }
-.portal-home__tree-toggle:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
-.portal-home__tree-toggle svg { fill: none; height: .9rem; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; width: .9rem; }
 

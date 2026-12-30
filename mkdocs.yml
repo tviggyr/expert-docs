@@ -36,216 +36,39 @@ markdown_extensions:
 nav:
 - Головна: index.md
 - Модулі Magento:
-  - Навігація:
-    - Огляд: published/backend/navigation/index.md
-    - Технічна документація:
-      - Expert_Navigation у Category Landing: published/backend/navigation/category-landing-integration.md
-  - Аксесуари:
-    - Огляд: published/backend/accessories/index.md
-    - Посібники користувача:
-      - Керування правилами аксесуарів: published/backend/accessories/accessories-guide-with-flow.md
-  - Схожі товари:
-    - Огляд: published/backend/similar-products/index.md
-    - Посібники користувача:
-      - Схожі товари: published/backend/similar-products/similar_products.md
-  - Cортування товарів:
-    - Огляд: published/backend/catalog/sorting/index.md
-    - Посібники користувача:
-      - Сортування каталогу товарів: published/backend/catalog/sorting/Sorting.md
-  - Верхні фільтри каталогу:
-    - Огляд: published/backend/catalog-filters/index.md
-    - Посібники та архітектура:
-      - Верхні фільтри каталогу — Інструкція для менеджера: published/backend/catalog-filters/catalog-filters-manager-guide.md
-  - Торгові точки:
-    - Огляд: published/backend/locations/index.md
-    - Посібники користувача:
-      - Управління торговими точками, складами та постачальниками: published/backend/locations/locations-manager-guide.md
+  - Аксесуари: published/backend/accessories/accessories-guide-with-flow.md
+  - Схожі товари: published/backend/similar-products/similar_products.md
+  - Сортування товарів: published/backend/catalog/sorting/Sorting.md
+  - Верхні фільтри каталогу: published/backend/catalog-filters/catalog-filters-manager-guide.md
+  - Торгові точки, склади та постачальники: published/backend/locations/locations-manager-guide.md
 extra_css:
 - assets/portal.css
 extra_javascript:
 - https://unpkg.com/mermaid@11.12.2/dist/mermaid.min.js
-- assets/mermaid.js
 - assets/portal.js
 extra:
-  portal_sections:
-  - title: Аксесуари
-    description: Правила сумісності та керування аксесуарами
-    page_count: 3
-    url: published/backend/accessories/PHASE-2C/
-  - title: Схожі товари
-    description: Налаштування автоматичного підбору товарів
-    page_count: 6
-    url: published/backend/similar-products/PHASE-1/
-  portal_breadcrumbs:
-    published/backend/navigation/category-landing-integration/:
-    - title: Головна
-      url: ''
-    - title: Навігація
-      url: published/backend/navigation/
-    - title: Expert_Navigation у Category Landing
-      url: ''
-    published/backend/navigation/:
-    - title: Головна
-      url: ''
-    - title: Навігація
-      url: ''
-    published/backend/accessories/accessories-guide-with-flow/:
-    - title: Головна
-      url: ''
-    - title: Аксесуари
-      url: published/backend/accessories/
-    - title: Керування правилами аксесуарів
-      url: ''
-    published/backend/accessories/:
-    - title: Головна
-      url: ''
-    - title: Аксесуари
-      url: ''
-    published/backend/similar-products/similar_products/:
-    - title: Головна
-      url: ''
-    - title: Схожі товари
-      url: published/backend/similar-products/
-    - title: Схожі товари
-      url: ''
-    published/backend/similar-products/:
-    - title: Головна
-      url: ''
-    - title: Схожі товари
-      url: ''
-    published/backend/catalog/sorting/Sorting/:
-    - title: Головна
-      url: ''
-    - title: Cортування товарів
-      url: published/backend/catalog/sorting/
-    - title: Сортування каталогу товарів
-      url: ''
-    published/backend/catalog/sorting/:
-    - title: Головна
-      url: ''
-    - title: Cортування товарів
-      url: ''
-    published/backend/catalog-filters/catalog-filters-manager-guide/:
-    - title: Головна
-      url: ''
-    - title: Верхні фільтри каталогу
-      url: published/backend/catalog-filters/
-    - title: Верхні фільтри каталогу — Інструкція для менеджера
-      url: ''
-    published/backend/catalog-filters/:
-    - title: Головна
-      url: ''
-    - title: Верхні фільтри каталогу
-      url: ''
-    published/backend/locations/locations-manager-guide/:
-    - title: Головна
-      url: ''
-    - title: Торгові точки
-      url: published/backend/locations/
-    - title: Управління торговими точками, складами та постачальниками
-      url: ''
-    published/backend/locations/:
-    - title: Головна
-      url: ''
-    - title: Торгові точки
-      url: ''
-  portal_tree:
-  - title: Модулі Magento
-    modules:
-    - title: Навігація
-      url: published/backend/navigation/
-      groups: &id001
-      - title: Технічна документація
-        key: Технічна документація|published/backend/navigation/category-landing-integration.md
-        pages:
-        - title: Expert_Navigation у Category Landing
-          description: Provider, URL, CityContext, FPC та повторне використання
-          path: published/backend/navigation/category-landing-integration.md
-          url: published/backend/navigation/category-landing-integration/
-    - title: Аксесуари
-      url: published/backend/accessories/
-      groups: &id002
-      - title: Посібники користувача
-        key: Посібники користувача|published/backend/accessories/accessories-guide-with-flow.md
-        pages:
-        - title: Керування правилами аксесуарів
-          description: Покрокова інструкція для менеджера
-          path: published/backend/accessories/accessories-guide-with-flow.md
-          url: published/backend/accessories/accessories-guide-with-flow/
-    - title: Схожі товари
-      url: published/backend/similar-products/
-      groups: &id003
-      - title: Посібники користувача
-        key: Посібники користувача|published/backend/similar-products/similar_products.md
-        pages:
-        - title: Схожі товари
-          description: Покрокова інструкція для менеджера
-          path: published/backend/similar-products/similar_products.md
-          url: published/backend/similar-products/similar_products/
-    - title: Cортування товарів
-      url: published/backend/catalog/sorting/
-      groups: &id004
-      - title: Посібники користувача
-        key: Посібники користувача|published/backend/catalog/sorting/Sorting.md
-        pages:
-        - title: Сортування каталогу товарів
-          description: Покрокове налаштування сортування каталогу та пошуку
-          path: published/backend/catalog/sorting/Sorting.md
-          url: published/backend/catalog/sorting/Sorting/
-    - title: Верхні фільтри каталогу
-      url: published/backend/catalog-filters/
-      groups: &id005
-      - title: Посібники та архітектура
-        key: Посібники та архітектура|published/backend/catalog-filters/catalog-filters-manager-guide.md
-        pages:
-        - title: Верхні фільтри каталогу — Інструкція для менеджера
-          description: ''
-          path: published/backend/catalog-filters/catalog-filters-manager-guide.md
-          url: published/backend/catalog-filters/catalog-filters-manager-guide/
-    - title: Торгові точки
-      url: published/backend/locations/
-      groups: &id006
-      - title: Посібники користувача
-        key: Посібники користувача|published/backend/locations/locations-manager-guide.md
-        pages:
-        - title: Управління торговими точками, складами та постачальниками
-          description: Покрокова інструкція для менеджера
-          path: published/backend/locations/locations-manager-guide.md
-          url: published/backend/locations/locations-manager-guide/
-  portal_catalogs:
-    published/backend/navigation/:
-      section: Модулі Magento
-      title: Навігація
-      description: Керовані навігаційні структури та інтеграція Category Landing
-      groups: *id001
-      has_source_index: false
-    published/backend/accessories/:
-      section: Модулі Magento
-      title: Аксесуари
-      description: Правила сумісності та керування аксесуарами
-      groups: *id002
-      has_source_index: false
-    published/backend/similar-products/:
-      section: Модулі Magento
-      title: Схожі товари
-      description: Налаштування автоматичного підбору товарів
-      groups: *id003
-      has_source_index: false
-    published/backend/catalog/sorting/:
-      section: Модулі Magento
-      title: Cортування товарів
-      description: Покрокова інструкція для менеджера
-      groups: *id004
-      has_source_index: false
-    published/backend/catalog-filters/:
-      section: Модулі Magento
-      title: Верхні фільтри каталогу
-      description: Правила відображення та прямі категорії пошуку
-      groups: *id005
-      has_source_index: false
-    published/backend/locations/:
-      section: Модулі Magento
-      title: Торгові точки
-      description: Магазини, склади, точки видачі та постачальники
-      groups: *id006
-      has_source_index: false
+  guide_section: Модулі Magento
+  guide_descriptions:
+    published/backend/accessories/accessories-guide-with-flow.md: Правила сумісності
+      та пріоритети підбору аксесуарів
+    published/backend/similar-products/similar_products.md: Автоматичний підбір за
+      характеристиками товарів і правилами категорій
+    published/backend/catalog/sorting/Sorting.md: Порядок товарів у категоріях і результатах
+      пошуку
+    published/backend/catalog-filters/catalog-filters-manager-guide.md: Вибір фільтрів
+      для показу над списком товарів
+    published/backend/locations/locations-manager-guide.md: Залишки з 1С, графіки
+      роботи, самовивіз і доставка
+exclude_docs: '/*
+
+  !/index.md
+
+  !/published/
+
+  !/assets/
+
+  /assets/**/*.md
+
+  /assets/**/*.pdf
+
+  '

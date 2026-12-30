@@ -1,1 +1,0 @@
-<!-- Generated module catalog -->
